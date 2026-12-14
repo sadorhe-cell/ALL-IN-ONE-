@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="am"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>የመስራች መሳሪያ</title>
+<style>
+:root{--g:#1a4d2e;--y:#c9a227;--bg:#f4f6f3;--tx:#1c2b22}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Ethiopic',sans-serif;background:var(--bg);color:var(--tx);padding:14px}
+.w{max-width:760px;margin:0 auto}h1{color:var(--g);font-size:1.3rem;margin:4px 0}.sub{font-size:.85rem;color:#5b6b61}
+.c{background:#fff;border-radius:12px;padding:14px 16px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}.c h2{margin:0 0 6px;font-size:1.05rem;color:var(--g)}
+label{display:block;font-size:.85rem;margin-top:8px}input,textarea{width:100%;padding:9px;border:1.5px solid #c8d6cc;border-radius:8px;font:inherit;margin-top:3px}textarea{min-height:84px;font-family:ui-monospace,monospace;font-size:.78rem}
+button{font:inherit;border:0;border-radius:8px;padding:9px 14px;background:var(--g);color:#fff;cursor:pointer;margin-top:8px;margin-inline-end:6px}button.o{background:#fff;color:var(--g);border:1.5px solid var(--g)}button:disabled{opacity:.5}
+.m{min-height:1.2em;font-size:.88rem;margin-top:6px}.er{color:#a3271b}.ok{color:#1f6b3a}.warn{background:#fff8e1;border:1.5px dashed var(--y);border-radius:8px;padding:8px 10px;font-size:.83rem;margin-top:8px}
+.big{font-size:1.4rem;font-weight:800;letter-spacing:2px;text-align:center;background:#fff8e1;border:2px dashed var(--y);border-radius:10px;padding:12px;user-select:all;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:.8rem}td,th{border-bottom:1px solid #e3eae5;padding:4px;text-align:start}
+</style></head><body><div class="w">
+<h1>🗝 የመስራች መሳሪያ</h1>
+<div class="sub">ይህ ገጽ ከኢንተርኔት ጋር አይገናኝም (የደህንነት ፖሊሲ ይከለክለዋል)። ለእርስዎ ብቻ ነው፤ ለማንም አይስጡ። ከመስመር ውጪ በሆነ ስልክ/ኮምፒውተር ላይ ቢከፍቱት ይመረጣል።</div>
+
+<div class="c"><h2>① የመስራች ቁልፍ ፍጠር (አንድ ጊዜ)</h2>
+<div class="warn">⚠ የግል ቁልፉ ከጠፋ <b>ሁሉም የመስራች መልሶ ማግኛ ይጠፋል</b>። ፋይሉን በ2–3 ቦታ (ስልክ፣ ፍላሽ፣ ታማኝ ሰው) ያስቀምጡ፤ የይለፍ ሐረጉንም በወረቀት ይጻፉ። ሌላ ሰው ሁለቱንም ካገኘ የሁሉንም ተቋም ውሂብ መክፈት ይችላል።</div>
+<label>የይለፍ ሐረግ (ቢያንስ 12 ቁምፊ፤ ረጅም ዓረፍተ ነገር ይሻላል)<input type="password" id="pp1" autocomplete="new-password"></label>
+<label>ድገም<input type="password" id="pp2" autocomplete="new-password"></label>
+<button id="gen">🔑 ቁልፍ ፍጠር</button><div class="m" id="gm"></div>
+<div id="gout" hidden><label>የህዝብ ቁልፍ (ለመተግበሪያዎች፤ ሚስጥር አይደለም)<textarea id="pubj" readonly></textarea></label><div class="sub" id="fp"></div></div></div>
+
+<div class="c"><h2>② የህዝብ ቁልፉን በመተግበሪያ ፋይል ላይ አስገባ</h2>
+<div class="sub">የመተግበሪያውን index.html ይምረጡ → ቁልፉ ገብቶ የተስተካከለው ፋይል ይወርዳል → በሆስቲንግዎ ላይ ይተኩት።</div>
+<label>የህዝብ ቁልፍ (ከላይ ከፈጠሩ በራስ ይሞላል፤ ወይም ይለጥፉ)<textarea id="pubin"></textarea></label>
+<label>የመተግበሪያ ፋይል (.html)<input type="file" id="appf" accept=".html,text/html"></label>
+<button id="patch">⚙ አስገባና አውርድ</button><div class="m" id="pm"></div></div>
+
+<div class="c"><h2>③ የመልሶ ማግኛ ጥያቄ ክፈት</h2>
+<label>የግል ቁልፍ ፋይል (founder-private….json)<input type="file" id="privf" accept=".json,application/json"></label>
+<label>የይለፍ ሐረግ<input type="password" id="pp3" autocomplete="off"></label>
+<label>ከተቋሙ የመጣ ጥያቄ (GGREQ1.…)<textarea id="req"></textarea></label>
+<button id="open" class="o">🔍 ጥያቄውን አንብብ</button><div class="m" id="rm"></div>
+<div id="rinfo" hidden>
+ <div class="warn" id="rsum"></div>
+ <label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="vfy" style="width:auto;margin-top:3px"><span>የተቋሙን ኃላፊ ማንነት <b>በራሴ አረጋግጫለሁ</b> (በተመዘገበ ስልክ ደውዬ፣ በአካል ወይም በደብዳቤ)። ማንነት ሳይረጋገጥ ቲኬት አልሰጥም።</span></label>
+ <button id="issue" disabled>🎫 ቲኬት ስጥ (24 ሰዓት ይሰራል)</button><div class="m" id="im"></div>
+ <div id="tout" hidden><div class="sub">ቲኬቱንና ኮዱን በ<b>ሁለት የተለያዩ መንገድ</b> ይላኩ (ለምሳሌ ቲኬት በቴሌግራም፣ ኮዱን በስልክ ጥሪ)፦</div>
+ <label>ቲኬት<textarea id="tkt" readonly></textarea></label><label>ኮድ</label><div class="big" id="tcode"></div></div>
+</div></div>
+
+<div class="c"><h2>④ የተሰጡ ቲኬቶች መዝገብ</h2><div class="sub">በዚህ መሣሪያ ላይ ብቻ ይቀመጣል።</div><div id="log"></div><button class="o" id="clr">መዝገቡን አጥፋ</button></div>
+</div>
+<script>
+(function(){
+var C=window.crypto,enc=new TextEncoder(),$=function(i){return document.getElementById(i)};
+if(!C||!C.subtle){document.body.insertAdjacentHTML('afterbegin','<p style="color:#a3271b">ይህ አሳሽ ምስጠራን አይደግፍም (https ወይም ፋይል ከመክፈት ይሞክሩ)።</p>');}
+var b64e=function(u){u=new Uint8Array(u);var s='';for(var i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+var b64d=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
+var u8e=function(s){return b64e(enc.encode(s)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+var u8d=function(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return new TextDecoder().decode(b64d(s))};
+var rnd=function(n){return C.getRandomValues(new Uint8Array(n))};
+function say(id,t,cls){var e=$(id);e.className='m '+(cls||'');e.textContent=t}
+function dl(name,text){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/octet-stream'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}
+function kek(pass,salt,it,usage){return C.subtle.importKey('raw',enc.encode(String(pass).normalize('NFKC')),'PBKDF2',false,['deriveKey']).then(function(m){return C.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:it,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,usage)})}
+var RCA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function genCode(){var a=rnd(12),t='';for(var i=0;i<12;i++)t+=RCA.charAt(a[i]%32);return t.match(/.{4}/g).join('-')}
+var PRIV=null;
+/* ① */
+$('gen').onclick=function(){
+  var p1=$('pp1').value,p2=$('pp2').value;
+  if(p1.length<12){say('gm','የይለፍ ሐረግ ቢያንስ 12 ቁምፊ መሆን አለበት','er');return}
+  if(p1!==p2){say('gm','ሁለቱ አይመሳሰሉም','er');return}
+  $('gen').disabled=true;say('gm','በመፍጠር ላይ… (ጥቂት ሰከንድ)');
+  C.subtle.generateKey({name:'RSA-OAEP',modulusLength:3072,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']).then(function(kp){
+    return Promise.all([C.subtle.exportKey('jwk',kp.publicKey),C.subtle.exportKey('jwk',kp.privateKey)]).then(function(r){
+      var pub={kty:r[0].kty,n:r[0].n,e:r[0].e,alg:'RSA-OAEP-256',ext:true,key_ops:['encrypt']};
+      var salt=rnd(16),iv=rnd(12),IT=600000;
+      return kek(p1,salt,IT,['encrypt']).then(function(k){return C.subtle.encrypt({name:'AES-GCM',iv:iv,additionalData:enc.encode('founder-priv-v1')},k,enc.encode(JSON.stringify(r[1])))}).then(function(ct){
+        var f=JSON.stringify({format:'founder-private-v1',it:IT,s:b64e(salt),iv:b64e(iv),w:b64e(ct),fp:pub.n.slice(0,16)});
+        dl('founder-private-KEEP-SECRET.json',f);
+        $('pubj').value=JSON.stringify(pub);$('pubin').value=JSON.stringify(pub);$('gout').hidden=false;$('fp').textContent='የቁልፍ አሻራ፦ '+pub.n.slice(0,16)+' — የግል ቁልፍ ፋይሉ ወርዷል። አሁኑኑ በ2–3 ቦታ ያስቀምጡት።';
+        say('gm','✅ ተፈጥሯል። ፋይሉ ሲወርድ ካላዩ ማውረድ ፍቃድ ይስጡ።','ok');$('gen').disabled=false;});});
+  }).catch(function(e){$('gen').disabled=false;say('gm','አልተሳካም፦ '+(e&&e.message||e),'er')});
+};
+/* ② */
+$('patch').onclick=function(){
+  var f=$('appf').files[0],pj=$('pubin').value.trim();
+  if(!f){say('pm','የመተግበሪያ ፋይል ይምረጡ','er');return}
+  var pub;try{pub=JSON.parse(pj);if(pub.kty!=='RSA'||!pub.n||!pub.e)throw 0;pub={kty:'RSA',n:pub.n,e:pub.e,alg:'RSA-OAEP-256',ext:true,key_ops:['encrypt']};}catch(e){say('pm','የህዝብ ቁልፉ ትክክል አይደለም','er');return}
+  var fr=new FileReader();fr.onload=function(){
+    var t=String(fr.result),re=/var FOUNDER_PUB=[^;\n]*;\/\*FPUB\*\//;
+    if(!re.test(t)){say('pm','በዚህ ፋይል ውስጥ የመስራች ቁልፍ ቦታ (FPUB) አልተገኘም — ይህ መተግበሪያ ገና ይህን አይደግፍም','er');return}
+    t=t.replace(re,function(){return'var FOUNDER_PUB='+JSON.stringify(pub)+';/*FPUB*/'});
+    dl(f.name.replace(/\.html$/i,'')+'-founder.html',t);say('pm','✅ ተተክቷል — የወረደውን ፋይል index.html ብለው በሆስቲንግዎ ላይ ይተኩ። (ቁልፍ አሻራ፦ '+pub.n.slice(0,16)+')','ok');
+  };fr.readAsText(f);
+};
+/* ③ */
+function loadPriv(){
+  var f=$('privf').files[0],pp=$('pp3').value;if(!f)return Promise.reject(new Error('የግል ቁልፍ ፋይል ይምረጡ'));if(!pp)return Promise.reject(new Error('የይለፍ ሐረግ ያስገቡ'));
+  return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){res(String(fr.result))};fr.onerror=function(){rej(new Error('ፋይሉ አልተነበበም'))};fr.readAsText(f)}).then(function(txt){
+    var o=JSON.parse(txt);if(o.format!=='founder-private-v1')throw new Error('የግል ቁልፍ ፋይል አይደለም');
+    return kek(pp,b64d(o.s),o.it,['decrypt']).then(function(k){return C.subtle.decrypt({name:'AES-GCM',iv:b64d(o.iv),additionalData:enc.encode('founder-priv-v1')},k,b64d(o.w))}).catch(function(){throw new Error('የይለፍ ሐረግ ትክክል አይደለም')}).then(function(pt){
+      var jwk=JSON.parse(new TextDecoder().decode(pt));return C.subtle.importKey('jwk',jwk,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']).then(function(k){return{key:k,fp:o.fp}})});
+  });
+}
+var CUR=null;
+$('open').onclick=function(){
+  $('rinfo').hidden=true;$('tout').hidden=true;$('vfy').checked=false;$('issue').disabled=true;CUR=null;
+  var rq=$('req').value.trim();if(rq.indexOf('GGREQ1.')!==0){say('rm','ጥያቄው በ GGREQ1. መጀመር አለበት','er');return}
+  var o;try{o=JSON.parse(u8d(rq.slice(7)))}catch(e){say('rm','ጥያቄው ተበላሽቷል','er');return}
+  if(!o||!/^[A-Za-z0-9_-]{3,48}$/.test(String(o.id))||!o.fe||!o.fe.w||!o.n||!/^[0-9a-f]{8,32}$/.test(String(o.n))){say('rm','ጥያቄው ትክክለኛ አይደለም','er');return}
+  say('rm','በመክፈት ላይ…');
+  loadPriv().then(function(pk){
+    if(o.fe.k&&pk.fp&&o.fe.k!==pk.fp)throw new Error('ይህ ጥያቄ በሌላ የመስራች ቁልፍ የተጠቀለለ ነው (አሻራ አይመሳሰልም)');
+    return C.subtle.decrypt({name:'RSA-OAEP',label:enc.encode('fe:'+o.id)},pk.key,b64d(o.fe.w)).catch(function(){throw new Error('ጥያቄው አልተከፈተም — ቁልፉ አይመሳሰልም ወይም ጥያቄው ተበላሽቷል')});
+  }).then(function(raw){
+    CUR={id:o.id,name:String(o.name||'').slice(0,80),n:o.n,t:+o.t||0,raw:new Uint8Array(raw),app:String(o.app||'').slice(0,30)};
+    if(CUR.raw.length<1||CUR.raw.length>300)throw new Error('ያልተጠበቀ የቁልፍ መጠን');
+    $('rsum').textContent='ተቋም፦ '+CUR.name+' ('+CUR.id+')'+(CUR.app?' · መተግበሪያ፦ '+CUR.app:'')+' · የተጠየቀበት፦ '+(CUR.t?new Date(CUR.t).toLocaleString():'—')+(CUR.t&&Date.now()-CUR.t>48*3600e3?' ⚠ ጥያቄው ከ48 ሰዓት በላይ ሆኖታል':'');
+    $('rinfo').hidden=false;say('rm','✅ ጥያቄው ተከፍቷል። ማንነቱን ያረጋግጡ።','ok');
+  }).catch(function(e){say('rm',e.message||String(e),'er')});
+};
+$('vfy').onchange=function(){$('issue').disabled=!this.checked};
+$('issue').onclick=function(){
+  if(!CUR||!$('vfy').checked)return;
+  var code=genCode(),salt=rnd(16),iv=rnd(12),IT=250000,exp=Date.now()+24*3600e3;
+  kek(code.replace(/-/g,'')+'|'+exp+'|'+CUR.n,salt,IT,['encrypt']).then(function(k){return C.subtle.encrypt({name:'AES-GCM',iv:iv,additionalData:enc.encode('w:'+CUR.id)},k,CUR.raw)}).then(function(ct){
+    var tk='GGTKT1.'+u8e(JSON.stringify({id:CUR.id,n:CUR.n,exp:exp,it:IT,s:b64e(salt),iv:b64e(iv),w:b64e(ct)}));
+    $('tkt').value=tk;$('tcode').textContent=code;$('tout').hidden=false;say('im','✅ ቲኬት ተሰጥቷል። ከ24 ሰዓት በኋላ አይሰራም።','ok');
+    var L=[];try{L=JSON.parse(localStorage.getItem('ft_log')||'[]')}catch(e){}
+    L.unshift({t:Date.now(),id:CUR.id,name:CUR.name,app:CUR.app});try{localStorage.setItem('ft_log',JSON.stringify(L.slice(0,200)))}catch(e){}
+    CUR.raw.fill(0);CUR=null;$('vfy').checked=false;$('issue').disabled=true;drawLog();
+  }).catch(function(e){say('im','አልተሳካም፦ '+(e&&e.message||e),'er')});
+};
+function drawLog(){
+  var L=[];try{L=JSON.parse(localStorage.getItem('ft_log')||'[]')}catch(e){}
+  var box=$('log');box.textContent='';if(!L.length){box.textContent='እስካሁን ምንም የለም።';return}
+  var t=document.createElement('table');L.forEach(function(x){var r=t.insertRow();[new Date(x.t).toLocaleString(),x.name||'',x.id||'',x.app||''].forEach(function(v){r.insertCell().textContent=v})});box.appendChild(t);
+}
+$('clr').onclick=function(){if(confirm('መዝገቡ ይጠፋል። ይቀጥሉ?')){try{localStorage.removeItem('ft_log')}catch(e){}drawLog()}};
+drawLog();
+})();
+</script></body></html>
